@@ -1,93 +1,49 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b2b">
-<title>Christmas Wishlist 2026</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173b2b"><title>My Christmas Wishlist 2026</title>
 <style>
-:root{--pine:#173b2b;--pine2:#24543d;--red:#a83c3c;--cream:#fbf8f0;--ink:#26332b;--muted:#6e786f;--line:#e7e2d7;--gold:#c49a4a}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:radial-gradient(circle at 85% 15%,#32664a 0,transparent 30%),linear-gradient(135deg,#102b20,#24543d);color:#fff;padding:48px 20px 42px;text-align:center}
-.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:#e7d6a8;font-weight:700}
-h1{font-family:Georgia,serif;font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:12px 0}
-header p{color:#e8eee8;max-width:620px;margin:12px auto 0}
-main{max-width:1050px;margin:0 auto;padding:28px 18px 70px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:22px}
-input,select{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);font:inherit}
-input{flex:1;min-width:210px}select{min-width:180px}
-.count{color:var(--muted);font-size:.9rem}
-.section{margin:30px 0}.section h2{font:700 1.2rem Georgia,serif;color:var(--pine);border-bottom:1px solid var(--line);padding-bottom:9px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;min-height:190px;box-shadow:0 3px 14px #1b33200a}
-.number{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:800}
-.card h3{font-size:1rem;line-height:1.3;margin:7px 0 10px;color:#1f3327}
-.details{color:var(--muted);font-size:.88rem;white-space:pre-line;margin-bottom:16px}
-a{color:var(--pine2);font-weight:700;text-decoration:none;margin-top:auto}a:hover{text-decoration:underline}
-.note{font-size:.78rem;color:var(--muted);margin-top:8px}
-footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px;border-top:1px solid var(--line)}
-.empty{display:none;padding:24px;text-align:center;color:var(--muted)}
-@media(max-width:560px){header{padding:38px 18px 34px}.toolbar{align-items:stretch}select{width:100%}}
+:root{--pine:#173b2b;--pine2:#24543d;--cream:#fbf8f0;--ink:#26332b;--muted:#6e786f;--line:#e7e2d7}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:radial-gradient(circle at 85% 15%,#32664a 0,transparent 32%),linear-gradient(135deg,#102b20,#24543d);color:#fff;text-align:center;padding:42px 18px 38px}.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#e7d6a8;font-weight:700}h1{font:clamp(2.2rem,7vw,3.5rem)/1.08 Georgia,serif;margin:12px 0}header p{max-width:570px;margin:0 auto;color:#e8eee8}main{max-width:850px;margin:0 auto;padding:24px 16px 64px}.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}input{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#fff;color:var(--ink);font:inherit}.summary{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.88rem;margin:0 2px 16px}.list{display:grid;gap:12px}.card{display:grid;grid-template-columns:116px minmax(0,1fr);gap:15px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 14px #1b33200a;min-width:0}.photo{width:116px;height:116px;border-radius:11px;background:#f0eee7;display:flex;align-items:center;justify-content:center;color:#8a9188;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain;border-radius:11px}.placeholder{font-size:2rem}.info{display:flex;flex-direction:column;align-items:flex-start;min-width:0}h2{font-size:1rem;line-height:1.3;margin:2px 0 6px;color:#1f3327}.details{font-size:.87rem;color:var(--muted);margin-bottom:9px}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:auto}.product{color:var(--pine2);font-size:.9rem;font-weight:750;text-decoration:none}.product:hover{text-decoration:underline}.claim{border:0;border-radius:10px;background:var(--pine);color:#fff;padding:9px 12px;font:600 .86rem system-ui;cursor:pointer}.claim:disabled{background:#e8ece8;color:#637067;cursor:default}.status{font-size:.78rem;font-weight:700;color:var(--pine2)}.status.taken{color:#9b4a3c}.message{min-height:22px;color:var(--muted);font-size:.85rem;margin:10px 2px}.empty{display:none;padding:25px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px 16px;border-top:1px solid var(--line)}@media(max-width:480px){.card{grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px}.photo{width:92px;height:100px}h2{font-size:.95rem}.claim{padding:8px 10px}}
 </style>
-</head>
-<body>
-<header>
-<div class="eyebrow">A little holiday inspiration</div>
-<h1>Christmas Wishlist <span aria-hidden="true">🎄</span></h1>
-<p>A collection of gift ideas. Product links open the original store listing; sizes and colors are included wherever specified.</p>
-</header>
-<main>
-<div class="toolbar">
-<input id="search" type="search" placeholder="Search the wishlist…" aria-label="Search the wishlist">
-<select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
-<div class="count" id="count" aria-live="polite">25 gift ideas</div>
-</div>
-<div id="items"></div>
-<div class="empty" id="empty">No items match that search. Try another term.</div>
-</main>
-<footer>Made with care · Christmas Wishlist 2026</footer>
-<script>
-const gifts = [
-{n:1,c:"Work & Outdoors · Summer gear",t:"MELASA Cooling Breathable Sweat-Wicking Cycling Cap",d:"For summer work",u:"https://www.amazon.com/MELASA-Cooling-Breathable-Sweat-Wicking-Cycling/dp/B0GS699V3T?th=1"},
-{n:2,c:"Work & Outdoors · Winter gear",t:"Patagonia Overlook Merino Wool Liner Beanie",d:"Color: Black",u:"https://www.patagonia.com/product/overlook-merino-wool-liner-beanie/192964023826.html"},
-{n:3,c:"Work & Outdoors · Heated gear",t:"Savior Heat Leather Heated Gloves",d:"Size: Small",u:"https://saviorheat.com/products/leather-heated-gloves-waterproof"},
-{n:4,c:"Work & Outdoors · Heated gear",t:"Savior Heat Replacement Batteries",d:"Option: 3,000 mAh USB-C · Replacement batteries for the heated gloves (not a jacket)",u:"https://saviorheat.com/products/heated-jacket-extra-rechargeable-batteries"},
-{n:5,c:"Work & Outdoors · Socks",t:"Darn Tough Steely Boot Cushioned Midweight Work Socks",d:"Color: Graphite · Size: Large",u:"https://darntough.com/products/mens-merino-wool-steely-boot-cushioned-midweight-work-socks"},
-{n:6,c:"Work & Outdoors · Socks",t:"Darn Tough Boot Full Cushion Heavyweight Hunting Socks",d:"Color: Forest · Size: Large",u:"https://darntough.com/products/mens-merino-wool-boot-full-cushion-heavyweight-hunting-socks"},
-{n:7,c:"Work & Outdoors · Socks",t:"Darn Tough Stanley K Boot Work Medium Cushion Crew Socks",d:"Size: Large",u:"https://www.scheels.com/p/mens-darn-tough-stanley-k-boot-work-medium-cushion-crew-hiking-socks/642249-2209"},
-{n:8,c:"Work & Outdoors · Summer sun protection",t:"BUFF CoolNet UV Neck Gaiter",d:"Color: Military · UPF 50+",u:"https://www.amazon.com/clp/B07GR42L3C"},
-{n:9,c:"Work & Outdoors · Lunch & meal prep",t:"LunchEAZE Cordless Heated Electric Lunch Box",d:"Cordless heated lunch box",u:"https://www.amazon.com/LunchEAZE-Cordless-Heated-Electric-Lunch/dp/B0DQYCD1BJ"},
-{n:10,c:"Truck & Vehicle Accessories",t:"Ford Maverick Waterproof Seat Cover",d:"Waterproof seat protection · Confirm fitment for your Maverick before purchase",u:"https://www.amazon.com/Compatible-Maverick-Accessories-Waterproof-2000-2026/dp/B0FCMDWNGB"},
-{n:11,c:"Truck & Vehicle Accessories",t:"FORTEM Lumbar Support Cushion",d:"Color: Black · For the truck",u:"https://www.amazon.com/dp/B0725LGGQN"},
-{n:12,c:"Work & Outdoors · Hydration",t:"OneTigris 64 oz Insulated Water Bottle",d:"Color: Green / Olive · 64 oz · Pictured bundle includes a carrying pouch",u:"https://www.tiktok.com/t/ZT95prk3V2JMV-8oL2j/"},
-{n:13,c:"Work & Outdoors · Winter base layers",t:"Merino.tech Men's 250 Merino Wool Baselayer",d:"Color: Black · Size: Medium · 250 weight",u:"https://www.amazon.com/Merino-tech-Merino-Wool-Baselayer-Mens/dp/B09C4WJ38S"},
-{n:14,c:"Work & Outdoors · Lightweight layering",t:"Columbia Essential Hike Grid Half-Zip",d:"Size: Medium · Color: Any",u:"https://www.basspro.com/p/columbia-essential-hike-grid-half-zip-long-sleeve-jacket-for-men"},
-{n:15,c:"Work & Outdoors · Winter face protection",t:"Klein Tools Wind-Proof Hinged Balaclava",d:"Model: 60132",u:"https://www.homedepot.com/p/Klein-Tools-Wind-Proof-Hinged-Balaclava-60132/315272566"},
-{n:16,c:"Work & Outdoors · Winter face protection",t:"GOT Sports Polar Fleece Neck Warmer",d:"Color: Black",u:"https://www.amazon.com/GOT-Sports-Polar-Fleece-Warmer/dp/B08KG22Z12"},
-{n:17,c:"Work & Outdoors · Summer work pants",t:"CQR Lightweight Water-Resistant Breathable Pants",d:"Size: 30W × 32L",u:"https://www.amazon.com/CQR-Lightweight-Water-Resistant-Breathable-Athletic/dp/B0F5H7QQGQ"},
-{n:18,c:"Work & Outdoors · Work pants",t:"Wrangler ATG Relaxed Cargo Pants",d:"Color: Dusty Olive · Size: 30W × 32L",u:"https://www.target.com/p/-/A-89827730"},
-{n:19,c:"Work & Outdoors · Work pants",t:"Wrangler ATG Relaxed Cargo Pants",d:"Color: Black · Size: 30W × 32L",u:"https://www.target.com/p/-/A-89827744"},
-{n:20,c:"Clothing & Everyday Essentials · T-shirts",t:"True Classic Staple Crew-Neck T-Shirts",d:"Size: Medium · Any color · Staple 6-pack or Exclusive 6-pack preferred, but individual shirts are fine too",u:"https://www.amazon.com/True-Classic-Staple-6-Pack-Large/dp/B0BJZ8WJ86"},
-{n:21,c:"Clothing & Everyday Essentials · Underwear",t:"32 Degrees Active Mesh Boxer Briefs (4-Pack)",d:"Size: Medium",u:"https://www.32degrees.com/products/mens-4-pack-active-mesh-boxer-brief"},
-{n:22,c:"Work & Outdoors · Summer sun protection",t:"32 Degrees Cool Long-Sleeve T-Shirt",d:"Size: Medium · Any color",u:"https://www.32degrees.com/products/mens-cool-long-sleeve-t-shirt"},
-{n:23,c:"Work & Outdoors · Summer sun protection",t:"32 Degrees Cool Long-Sleeve Hooded Pullover",d:"Size: Medium · Any color",u:"https://www.32degrees.com/products/mens-cool-ls-hooded-pullover"},
-{n:24,c:"Work & Outdoors · Winter base layers",t:"32 Degrees Heavyweight Fleece Baselayer Mock Top",d:"Size: Medium",u:"https://www.32degrees.com/products/mens-heavyweight-fleece-baselayer-mock-top"},
-{n:25,c:"Work & Outdoors · Winter base layers",t:"32 Degrees Heavyweight Fleece Baselayer Leggings",d:"Size: Medium",u:"https://www.32degrees.com/products/mens-heavyweight-fleece-baselayer-legging?variant=44516057022553"}
+</head><body>
+<header><div class="eyebrow">A little holiday inspiration</div><h1>My Christmas List ð</h1><p>A few things I'd love this Christmas. Thanks for taking a look!</p></header>
+<main><div class="toolbar"><input id="search" type="search" placeholder="Search giftsâ¦" aria-label="Search gifts"></div><div class="summary"><span id="count">Loading gift ideasâ¦</span><span>Tap âReserveâ to avoid duplicates</span></div><div id="items" class="list"></div><div id="empty" class="empty">No gifts match that search.</div><div id="message" class="message" aria-live="polite"></div></main><footer>Made with care Â· Christmas Wishlist 2026</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL="https://limxrmankntqkfdyfomz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_O4xWZR6ShM515syvZuvmsw_VMpdnQdB";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const gifts=[
+{n:1,t:"MELASA Cooling Breathable Sweat-Wicking Cycling Cap",d:"For summer work",u:"https://www.amazon.com/MELASA-Cooling-Breathable-Sweat-Wicking-Cycling/dp/B0GS699V3T?th=1",i:"https://m.media-amazon.com/images/P/B0GS699V3T.01._SCLZZZZZZZ_.jpg"},
+{n:2,t:"Patagonia Overlook Merino Wool Liner Beanie",d:"Black",u:"https://www.patagonia.com/product/overlook-merino-wool-liner-beanie/192964023826.html",i:"https://dis.patagonia.com/dw/image/v2/BDJB_PRD/on/demandware.static/-/Sites-patagonia-master/default/dw97074863/images/hi-res/33420_BLK.jpg?bgcolor=f3f4ef&q=95&sfrm=png&sh=768&sw=768"},
+{n:3,t:"Savior Heat Leather Heated Gloves",d:"Size: Small",u:"https://saviorheat.com/products/leather-heated-gloves-waterproof"},
+{n:4,t:"Savior Heat Replacement Batteries",d:"3,000 mAh USB-C Â· Replacement batteries for the heated gloves",u:"https://saviorheat.com/products/heated-jacket-extra-rechargeable-batteries"},
+{n:5,t:"Darn Tough Steely Boot Cushioned Midweight Work Socks",d:"Graphite Â· Large",u:"https://darntough.com/products/mens-merino-wool-steely-boot-cushioned-midweight-work-socks",i:"https://darntough.com/cdn/shop/files/2006_Graphite_737dd1a5-1627-4184-839d-56d0fb5303ed_1080x.png?v=1757437909"},
+{n:6,t:"Darn Tough Boot Full Cushion Heavyweight Hunting Socks",d:"Forest Â· Large",u:"https://darntough.com/products/mens-merino-wool-boot-full-cushion-heavyweight-hunting-socks"},
+{n:7,t:"Darn Tough Stanley K Boot Work Medium Cushion Crew Socks",d:"Large",u:"https://www.scheels.com/p/mens-darn-tough-stanley-k-boot-work-medium-cushion-crew-hiking-socks/642249-2209"},
+{n:8,t:"BUFF CoolNet UV Neck Gaiter",d:"Military Â· UPF 50+",u:"https://www.amazon.com/clp/B07GR42L3C"},
+{n:9,t:"LunchEAZE Cordless Heated Electric Lunch Box",d:"Cordless heated lunch box",u:"https://www.amazon.com/LunchEAZE-Cordless-Heated-Electric-Lunch/dp/B0DQYCD1BJ",i:"https://m.media-amazon.com/images/P/B0DQYCD1BJ.01._SCLZZZZZZZ_.jpg"},
+{n:10,t:"Ford Maverick Waterproof Seat Cover",d:"Waterproof seat protection Â· Confirm fitment before purchase",u:"https://www.amazon.com/Compatible-Maverick-Accessories-Waterproof-2000-2026/dp/B0FCMDWNGB",i:"https://m.media-amazon.com/images/P/B0FCMDWNGB.01._SCLZZZZZZZ_.jpg"},
+{n:11,t:"FORTEM Lumbar Support Cushion",d:"Black Â· For the truck",u:"https://www.amazon.com/dp/B0725LGGQN",i:"https://m.media-amazon.com/images/P/B0725LGGQN.01._SCLZZZZZZZ_.jpg"},
+{n:12,t:"OneTigris 64 oz Insulated Water Bottle",d:"Green / Olive Â· 64 oz Â· Bundle with carrying pouch",u:"https://www.tiktok.com/t/ZT95prk3V2JMV-8oL2j/"},
+{n:13,t:"Merino.tech Men's 250 Merino Wool Baselayer",d:"Black Â· Medium Â· 250 weight",u:"https://www.amazon.com/Merino-tech-Merino-Wool-Baselayer-Mens/dp/B09C4WJ38S",i:"https://m.media-amazon.com/images/P/B09C4WJ38S.01._SCLZZZZZZZ_.jpg"},
+{n:14,t:"Columbia Essential Hike Grid Half-Zip",d:"Medium Â· Any color",u:"https://www.basspro.com/p/columbia-essential-hike-grid-half-zip-long-sleeve-jacket-for-men"},
+{n:15,t:"Klein Tools Wind-Proof Hinged Balaclava",d:"Model: 60132",u:"https://www.homedepot.com/p/Klein-Tools-Wind-Proof-Hinged-Balaclava-60132/315272566"},
+{n:16,t:"GOT Sports Polar Fleece Neck Warmer",d:"Black",u:"https://www.amazon.com/GOT-Sports-Polar-Fleece-Warmer/dp/B08KG22Z12",i:"https://m.media-amazon.com/images/P/B08KG22Z12.01._SCLZZZZZZZ_.jpg"},
+{n:17,t:"CQR Lightweight Water-Resistant Breathable Pants",d:"30W Ã 32L",u:"https://www.amazon.com/CQR-Lightweight-Water-Resistant-Breathable-Athletic/dp/B0F5H7QQGQ",i:"https://m.media-amazon.com/images/P/B0F5H7QQGQ.01._SCLZZZZZZZ_.jpg"},
+{n:18,t:"Wrangler ATG Relaxed Cargo Pants",d:"Dusty Olive Â· 30W Ã 32L",u:"https://www.target.com/p/-/A-89827730"},
+{n:19,t:"Wrangler ATG Relaxed Cargo Pants",d:"Black Â· 30W Ã 32L",u:"https://www.target.com/p/-/A-89827744"},
+{n:20,t:"True Classic Staple Crew-Neck T-Shirts",d:"Medium Â· Any color Â· Staple or Exclusive 6-pack preferred; individual shirts are fine too",u:"https://www.amazon.com/True-Classic-Staple-6-Pack-Large/dp/B0BJZ8WJ86",i:"https://m.media-amazon.com/images/P/B0BJZ8WJ86.01._SCLZZZZZZZ_.jpg"},
+{n:21,t:"32 Degrees Active Mesh Boxer Briefs (4-Pack)",d:"Medium",u:"https://www.32degrees.com/products/mens-4-pack-active-mesh-boxer-brief"},
+{n:22,t:"32 Degrees Cool Long-Sleeve T-Shirt",d:"Medium Â· Any color",u:"https://www.32degrees.com/products/mens-cool-long-sleeve-t-shirt"},
+{n:23,t:"32 Degrees Cool Long-Sleeve Hooded Pullover",d:"Medium Â· Any color",u:"https://www.32degrees.com/products/mens-cool-ls-hooded-pullover"},
+{n:24,t:"32 Degrees Heavyweight Fleece Baselayer Mock Top",d:"Medium",u:"https://www.32degrees.com/products/mens-heavyweight-fleece-baselayer-mock-top"},
+{n:25,t:"32 Degrees Heavyweight Fleece Baselayer Leggings",d:"Medium",u:"https://www.32degrees.com/products/mens-heavyweight-fleece-baselayer-legging?variant=44516057022553"}
 ];
-const categories=[...new Set(gifts.map(x=>x.c))].sort();
-const sel=document.getElementById('category');
-categories.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
-function render(){
- const q=document.getElementById('search').value.toLowerCase(), cat=sel.value;
- const filtered=gifts.filter(x=>(!cat||x.c===cat)&&(!q||[x.t,x.d,x.c].join(' ').toLowerCase().includes(q)));
- const groups=new Map();filtered.forEach(x=>{if(!groups.has(x.c))groups.set(x.c,[]);groups.get(x.c).push(x)});
- const root=document.getElementById('items');root.innerHTML='';
- for(const [name,items] of groups){const sec=document.createElement('section');sec.className='section';const h=document.createElement('h2');h.textContent=name;sec.appendChild(h);const grid=document.createElement('div');grid.className='grid';
- for(const x of items){const card=document.createElement('article');card.className='card';const num=document.createElement('div');num.className='number';num.textContent='Gift idea #'+x.n;const title=document.createElement('h3');title.textContent=x.t;const detail=document.createElement('div');detail.className='details';detail.textContent=x.d;const link=document.createElement('a');link.href=x.u;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View product ↗';card.append(num,title,detail,link);grid.appendChild(card)}
- sec.appendChild(grid);root.appendChild(sec)}
- document.getElementById('count').textContent=filtered.length+' of '+gifts.length+' gift ideas';
- document.getElementById('empty').style.display=filtered.length?'none':'block';
-}
-document.getElementById('search').addEventListener('input',render);sel.addEventListener('change',render);render();
-</script>
-</body></html>
+let claimed=new Set();const root=document.getElementById("items"),message=document.getElementById("message");
+function makeCard(g){const card=document.createElement("article");card.className="card";const photo=document.createElement("div");photo.className="photo";if(g.i){const img=document.createElement("img");img.src=g.i;img.alt=g.t;img.loading="lazy";img.onerror=()=>{photo.innerHTML='<span class="placeholder" aria-hidden="true">ð</span>'};photo.appendChild(img)}else photo.innerHTML='<span class="placeholder" aria-hidden="true">ð</span>';const info=document.createElement("div");info.className="info";const title=document.createElement("h2");title.textContent=g.t;const details=document.createElement("div");details.className="details";details.textContent=g.d;const actions=document.createElement("div");actions.className="actions";const link=document.createElement("a");link.className="product";link.href=g.u;link.target="_blank";link.rel="noopener noreferrer";link.textContent="View product â";const status=document.createElement("span");status.className="status";status.id="status-"+g.n;const btn=document.createElement("button");btn.className="claim";btn.id="claim-"+g.n;btn.type="button";btn.addEventListener("click",()=>claimGift(g.n));actions.append(link,status,btn);info.append(title,details,actions);card.append(photo,info);return card}
+function updateStatuses(){gifts.forEach(g=>{const status=document.getElementById("status-"+g.n),btn=document.getElementById("claim-"+g.n);if(!status||!btn)return;const taken=claimed.has(g.n);status.textContent=taken?"Reserved":"Available";status.className="status"+(taken?" taken":"");btn.textContent=taken?"Already reserved":"Reserve this gift";btn.disabled=taken});document.getElementById("count").textContent=(gifts.length-claimed.size)+" available Â· "+claimed.size+" reserved"}
+function render(){const q=document.getElementById("search").value.trim().toLowerCase();root.innerHTML="";const filtered=gifts.filter(g=>(g.t+" "+g.d).toLowerCase().includes(q));filtered.forEach(g=>root.appendChild(makeCard(g)));document.getElementById("empty").style.display=filtered.length?"none":"block";updateStatuses()}
+async function refreshClaims(){const {data,error}=await db.from("gift_claims").select("gift_id");if(error){message.textContent="Reservation status couldn't load. Please refresh the page.";console.error(error);return}claimed=new Set((data||[]).map(x=>Number(x.gift_id)));updateStatuses()}
+async function claimGift(id){const btn=document.getElementById("claim-"+id);if(!btn||btn.disabled)return;btn.disabled=true;btn.textContent="Reservingâ¦";message.textContent="";const {data,error}=await db.rpc("claim_gift",{p_gift_id:id});if(error){message.textContent="Sorry, the reservation didn't go through. Please try again.";console.error(error);btn.disabled=false;btn.textContent="Reserve this gift";return}if(data===true){claimed.add(id);message.textContent="Thank you! This gift is now reserved.";updateStatuses()}else{await refreshClaims();message.textContent="Someone else just reserved this gift. Thanks for checking!"}}
+document.getElementById("search").addEventListener("input",render);render();refreshClaims();setInterval(refreshClaims,15000);
+</script></body></html>
