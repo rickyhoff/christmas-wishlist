@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b2b">
+<title>Christmas Wishlist 2026</title>
+<style>
+:root{--pine:#173b2b;--pine2:#24543d;--red:#a83c3c;--cream:#fbf8f0;--ink:#26332b;--muted:#6e786f;--line:#e7e2d7;--gold:#c49a4a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:radial-gradient(circle at 85% 15%,#32664a 0,transparent 30%),linear-gradient(135deg,#102b20,#24543d);color:#fff;padding:48px 20px 42px;text-align:center}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:#e7d6a8;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:12px 0}
+header p{color:#e8eee8;max-width:620px;margin:12px auto 0}
+main{max-width:1050px;margin:0 auto;padding:28px 18px 70px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:22px}
+input,select{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);font:inherit}
+input{flex:1;min-width:210px}select{min-width:180px}
+.count{color:var(--muted);font-size:.9rem}
+.section{margin:30px 0}.section h2{font:700 1.2rem Georgia,serif;color:var(--pine);border-bottom:1px solid var(--line);padding-bottom:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;min-height:190px;box-shadow:0 3px 14px #1b33200a}
+.number{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:800}
+.card h3{font-size:1rem;line-height:1.3;margin:7px 0 10px;color:#1f3327}
+.details{color:var(--muted);font-size:.88rem;white-space:pre-line;margin-bottom:16px}
+a{color:var(--pine2);font-weight:700;text-decoration:none;margin-top:auto}a:hover{text-decoration:underline}
+.note{font-size:.78rem;color:var(--muted);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px;border-top:1px solid var(--line)}
+.empty{display:none;padding:24px;text-align:center;color:var(--muted)}
+@media(max-width:560px){header{padding:38px 18px 34px}.toolbar{align-items:stretch}select{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">A little holiday inspiration</div>
+<h1>Christmas Wishlist <span aria-hidden="true">🎄</span></h1>
+<p>A collection of gift ideas. Product links open the original store listing; sizes and colors are included wherever specified.</p>
+</header>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search the wishlist…" aria-label="Search the wishlist">
+<select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+<div class="count" id="count" aria-live="polite">25 gift ideas</div>
+</div>
+<div id="items"></div>
+<div class="empty" id="empty">No items match that search. Try another term.</div>
+</main>
+<footer>Made with care · Christmas Wishlist 2026</footer>
+<script>
+const gifts = [
+{n:1,c:"Work & Outdoors · Summer gear",t:"MELASA Cooling Breathable Sweat-Wicking Cycling Cap",d:"For summer work",u:"https://www.amazon.com/MELASA-Cooling-Breathable-Sweat-Wicking-Cycling/dp/B0GS699V3T?th=1"},
+{n:2,c:"Work & Outdoors · Winter gear",t:"Patagonia Overlook Merino Wool Liner Beanie",d:"Color: Black",u:"https://www.patagonia.com/product/overlook-merino-wool-liner-beanie/192964023826.html"},
+{n:3,c:"Work & Outdoors · Heated gear",t:"Savior Heat Leather Heated Gloves",d:"Size: Small",u:"https://saviorheat.com/products/leather-heated-gloves-waterproof"},
+{n:4,c:"Work & Outdoors · Heated gear",t:"Savior Heat Replacement Batteries",d:"Option: 3,000 mAh USB-C · Replacement batteries for the heated gloves (not a jacket)",u:"https://saviorheat.com/products/heated-jacket-extra-rechargeable-batteries"},
+{n:5,c:"Work & Outdoors · Socks",t:"Darn Tough Steely Boot Cushioned Midweight Work Socks",d:"Color: Graphite · Size: Large",u:"https://darntough.com/products/mens-merino-wool-steely-boot-cushioned-midweight-work-socks"},
+{n:6,c:"Work & Outdoors · Socks",t:"Darn Tough Boot Full Cushion Heavyweight Hunting Socks",d:"Color: Forest · Size: Large",u:"https://darntough.com/products/mens-merino-wool-boot-full-cushion-heavyweight-hunting-socks"},
+{n:7,c:"Work & Outdoors · Socks",t:"Darn Tough Stanley K Boot Work Medium Cushion Crew Socks",d:"Size: Large",u:"https://www.scheels.com/p/mens-darn-tough-stanley-k-boot-work-medium-cushion-crew-hiking-socks/642249-2209"},
+{n:8,c:"Work & Outdoors · Summer sun protection",t:"BUFF CoolNet UV Neck Gaiter",d:"Color: Military · UPF 50+",u:"https://www.amazon.com/clp/B07GR42L3C"},
+{n:9,c:"Work & Outdoors · Lunch & meal prep",t:"LunchEAZE Cordless Heated Electric Lunch Box",d:"Cordless heated lunch box",u:"https://www.amazon.com/LunchEAZE-Cordless-Heated-Electric-Lunch/dp/B0DQYCD1BJ"},
+{n:10,c:"Truck & Vehicle Accessories",t:"Ford Maverick Waterproof Seat Cover",d:"Waterproof seat protection · Confirm fitment for your Maverick before purchase",u:"https://www.amazon.com/Compatible-Maverick-Accessories-Waterproof-2000-2026/dp/B0FCMDWNGB"},
+{n:11,c:"Truck & Vehicle Accessories",t:"FORTEM Lumbar Support Cushion",d:"Color: Black · For the truck",u:"https://www.amazon.com/dp/B0725LGGQN"},
+{n:12,c:"Work & Outdoors · Hydration",t:"OneTigris 64 oz Insulated Water Bottle",d:"Color: Green / Olive · 64 oz · Pictured bundle includes a carrying pouch",u:"https://www.tiktok.com/t/ZT95prk3V2JMV-8oL2j/"},
+{n:13,c:"Work & Outdoors · Winter base layers",t:"Merino.tech Men's 250 Merino Wool Baselayer",d:"Color: Black · Size: Medium · 250 weight",u:"https://www.amazon.com/Merino-tech-Merino-Wool-Baselayer-Mens/dp/B09C4WJ38S"},
+{n:14,c:"Work & Outdoors · Lightweight layering",t:"Columbia Essential Hike Grid Half-Zip",d:"Size: Medium · Color: Any",u:"https://www.basspro.com/p/columbia-essential-hike-grid-half-zip-long-sleeve-jacket-for-men"},
+{n:15,c:"Work & Outdoors · Winter face protection",t:"Klein Tools Wind-Proof Hinged Balaclava",d:"Model: 60132",u:"https://www.homedepot.com/p/Klein-Tools-Wind-Proof-Hinged-Balaclava-60132/315272566"},
+{n:16,c:"Work & Outdoors · Winter face protection",t:"GOT Sports Polar Fleece Neck Warmer",d:"Color: Black",u:"https://www.amazon.com/GOT-Sports-Polar-Fleece-Warmer/dp/B08KG22Z12"},
+{n:17,c:"Work & Outdoors · Summer work pants",t:"CQR Lightweight Water-Resistant Breathable Pants",d:"Size: 30W × 32L",u:"https://www.amazon.com/CQR-Lightweight-Water-Resistant-Breathable-Athletic/dp/B0F5H7QQGQ"},
+{n:18,c:"Work & Outdoors · Work pants",t:"Wrangler ATG Relaxed Cargo Pants",d:"Color: Dusty Olive · Size: 30W × 32L",u:"https://www.target.com/p/-/A-89827730"},
+{n:19,c:"Work & Outdoors · Work pants",t:"Wrangler ATG Relaxed Cargo Pants",d:"Color: Black · Size: 30W × 32L",u:"https://www.target.com/p/-/A-89827744"},
+{n:20,c:"Clothing & Everyday Essentials · T-shirts",t:"True Classic Staple Crew-Neck T-Shirts",d:"Size: Medium · Any color · Staple 6-pack or Exclusive 6-pack preferred, but individual shirts are fine too",u:"https://www.amazon.com/True-Classic-Staple-6-Pack-Large/dp/B0BJZ8WJ86"},
+{n:21,c:"Clothing & Everyday Essentials · Underwear",t:"32 Degrees Active Mesh Boxer Briefs (4-Pack)",d:"Size: Medium",u:"https://www.32degrees.com/products/mens-4-pack-active-mesh-boxer-brief"},
+{n:22,c:"Work & Outdoors · Summer sun protection",t:"32 Degrees Cool Long-Sleeve T-Shirt",d:"Size: Medium · Any color",u:"https://www.32degrees.com/products/mens-cool-long-sleeve-t-shirt"},
+{n:23,c:"Work & Outdoors · Summer sun protection",t:"32 Degrees Cool Long-Sleeve Hooded Pullover",d:"Size: Medium · Any color",u:"https://www.32degrees.com/products/mens-cool-ls-hooded-pullover"},
+{n:24,c:"Work & Outdoors · Winter base layers",t:"32 Degrees Heavyweight Fleece Baselayer Mock Top",d:"Size: Medium",u:"https://www.32degrees.com/products/mens-heavyweight-fleece-baselayer-mock-top"},
+{n:25,c:"Work & Outdoors · Winter base layers",t:"32 Degrees Heavyweight Fleece Baselayer Leggings",d:"Size: Medium",u:"https://www.32degrees.com/products/mens-heavyweight-fleece-baselayer-legging?variant=44516057022553"}
+];
+const categories=[...new Set(gifts.map(x=>x.c))].sort();
+const sel=document.getElementById('category');
+categories.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(), cat=sel.value;
+ const filtered=gifts.filter(x=>(!cat||x.c===cat)&&(!q||[x.t,x.d,x.c].join(' ').toLowerCase().includes(q)));
+ const groups=new Map();filtered.forEach(x=>{if(!groups.has(x.c))groups.set(x.c,[]);groups.get(x.c).push(x)});
+ const root=document.getElementById('items');root.innerHTML='';
+ for(const [name,items] of groups){const sec=document.createElement('section');sec.className='section';const h=document.createElement('h2');h.textContent=name;sec.appendChild(h);const grid=document.createElement('div');grid.className='grid';
+ for(const x of items){const card=document.createElement('article');card.className='card';const num=document.createElement('div');num.className='number';num.textContent='Gift idea #'+x.n;const title=document.createElement('h3');title.textContent=x.t;const detail=document.createElement('div');detail.className='details';detail.textContent=x.d;const link=document.createElement('a');link.href=x.u;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View product ↗';card.append(num,title,detail,link);grid.appendChild(card)}
+ sec.appendChild(grid);root.appendChild(sec)}
+ document.getElementById('count').textContent=filtered.length+' of '+gifts.length+' gift ideas';
+ document.getElementById('empty').style.display=filtered.length?'none':'block';
+}
+document.getElementById('search').addEventListener('input',render);sel.addEventListener('change',render);render();
+</script>
+</body></html>
