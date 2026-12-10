@@ -1,425 +1,268 @@
+
 <!doctype html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <meta name="theme-color" content="#173b2b">
-
 <title>My Christmas Wishlist 2026</title>
-
 <style>
-
 :root{--pine:#173b2b;--pine2:#24543d;--cream:#fbf8f0;--ink:#26332b;--muted:#6e786f;--line:#e7e2d7}
-
 *{box-sizing:border-box}
-
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-
 header{background:radial-gradient(circle at 85% 15%,#32664a 0,transparent 32%),linear-gradient(135deg,#102b20,#24543d);color:#fff;text-align:center;padding:42px 18px 38px}
-
 .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#e7d6a8;font-weight:700}
-
 h1{font:clamp(2.2rem,7vw,3.5rem)/1.08 Georgia,serif;margin:12px 0}
-
 header p{max-width:570px;margin:0 auto;color:#e8eee8}
-
 main{max-width:850px;margin:0 auto;padding:24px 16px 64px}
-
 .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
-
 input{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#fff;color:var(--ink);font:inherit}
-
 .summary{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.88rem;margin:0 2px 8px}
-
 .total{font-size:.88rem;color:var(--pine2);font-weight:750;margin:0 2px 16px}
-
 .list{display:grid;gap:12px}
-
 .card{display:grid;grid-template-columns:116px minmax(0,1fr);gap:15px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 14px #1b33200a;min-width:0}
-
 .photo{width:116px;height:116px;border-radius:11px;background:#f0eee7;display:flex;align-items:center;justify-content:center;color:#8a9188;overflow:hidden}
-
 .photo img{width:100%;height:100%;object-fit:contain;border-radius:11px}
-
 .placeholder{font-size:2rem}
-
 .info{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-
 h2{font-size:1rem;line-height:1.3;margin:2px 0 6px;color:#1f3327}
-
 .details{font-size:.87rem;color:var(--muted);margin-bottom:5px}
-
 .price{font-size:.92rem;font-weight:750;color:var(--pine2);margin:0 0 8px}
-
 .price.unknown{font-size:.8rem;font-weight:600;color:var(--muted)}
-
 .actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:auto}
-
 .product{color:var(--pine2);font-size:.9rem;font-weight:750;text-decoration:none}
-
 .product:hover{text-decoration:underline}
-
 .claim{border:0;border-radius:10px;background:var(--pine);color:#fff;padding:9px 12px;font:600 .86rem system-ui;cursor:pointer}
-
 .claim:disabled{background:#e8ece8;color:#637067;cursor:default}
-
+.claim.unreserve{background:#9b4a3c;color:#fff}
+.claim.unreserve:hover{background:#7f392f}
 .status{font-size:.78rem;font-weight:700;color:var(--pine2)}
-
 .status.taken{color:#9b4a3c}
-
 .message{min-height:22px;color:var(--muted);font-size:.85rem;margin:10px 2px}
-
 .empty{display:none;padding:25px;text-align:center;color:var(--muted)}
-
 footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px 16px;border-top:1px solid var(--line)}
-
 @media(max-width:480px){.card{grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px}.photo{width:92px;height:100px}h2{font-size:.95rem}.claim{padding:8px 10px}}
-
 </style>
-
 </head>
-
 <body>
-
 <header>
-
   <div class="eyebrow">A little holiday inspiration</div>
-
   <h1>My Christmas List 🎄</h1>
-
   <p>A few things I'd love this Christmas. Thanks for taking a look!</p>
-
 </header>
-
 <main>
-
   <div class="toolbar">
-
     <input id="search" type="search" placeholder="Search gifts…" aria-label="Search gifts">
-
   </div>
-
   <div class="summary">
-
     <span id="count">Loading gift ideas…</span>
-
     <span>Tap “Reserve” to avoid duplicates</span>
-
   </div>
-
   <div id="total" class="total"></div>
-
   <div id="items" class="list"></div>
-
   <div id="empty" class="empty">No gifts match that search.</div>
-
   <div id="message" class="message" aria-live="polite"></div>
-
 </main>
-
 <footer>Made with care · Christmas Wishlist 2026 · All prices are estimates and may change.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-
 const SUPABASE_URL="https://limxrmankntqkfdyfomz.supabase.co";
-
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_O4xWZR6ShM515syvZuvmsw_VMpdnQdB";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 const gifts=[
-
 {n:1,t:"MELASA Cooling Breathable Sweat-Wicking Cycling Cap",d:"For summer work",p:7.59,i:"https://m.media-amazon.com/images/P/B0GS699V3T.01._SCLZZZZZZZ_.jpg",u:"https://www.amazon.com/MELASA-Cooling-Breathable-Sweat-Wicking-Cycling/dp/B0GS699V3T?th=1"},
-
 {n:2,t:"Patagonia Overlook Merino Wool Liner Beanie",d:"Black",p:55.00,i:"https://dis.patagonia.com/dw/image/v2/BDJB_PRD/on/demandware.static/-/Sites-patagonia-master/default/dw97074863/images/hi-res/33420_BLK.jpg?bgcolor=f3f4ef&q=95&sfrm=png&sh=768&sw=768",u:"https://www.patagonia.com/product/overlook-merino-wool-liner-beanie/192964023826.html"},
-
 {n:3,t:"Savior Heat Leather Heated Gloves",d:"Size: Small",p:149.99,u:"https://saviorheat.com/products/leather-heated-gloves-waterproof"},
-
 {n:4,t:"Savior Heat Replacement Batteries",d:"3,000 mAh USB-C · Replacement batteries for the heated gloves",p:35.99,u:"https://saviorheat.com/products/heated-jacket-extra-rechargeable-batteries"},
-
 {n:5,t:"Darn Tough Steely Boot Cushioned Midweight Work Socks",d:"Graphite · Large",p:27.00,i:"https://darntough.com/cdn/shop/files/2006_Graphite_737dd1a5-1627-4184-839d-56d0fb5303ed_1080x.png?v=1757437909",u:"https://darntough.com/products/mens-merino-wool-steely-boot-cushioned-midweight-work-socks"},
-
 {n:6,t:"Darn Tough Boot Full Cushion Heavyweight Hunting Socks",d:"Forest · Large",p:31.95,u:"https://darntough.com/products/mens-merino-wool-boot-full-cushion-heavyweight-hunting-socks"},
-
 {n:7,t:"Darn Tough Stanley K Boot Work Medium Cushion Crew Socks",d:"Large",p:26.00,u:"https://www.scheels.com/p/mens-darn-tough-stanley-k-boot-work-medium-cushion-crew-hiking-socks/642249-2209"},
-
 {n:8,t:"BUFF CoolNet UV Neck Gaiter",d:"Military · UPF 50+",p:24.00,u:"https://www.amazon.com/clp/B07GR42L3C"},
-
 {n:9,t:"LunchEAZE Cordless Heated Electric Lunch Box",d:"Cordless heated lunch box · starting price; confirm selected model",p:119.95,i:"https://m.media-amazon.com/images/P/B0DQYCD1BJ.01._SCLZZZZZZZ_.jpg",u:"https://www.amazon.com/LunchEAZE-Cordless-Heated-Electric-Lunch/dp/B0DQYCD1BJ"},
-
 {n:10,t:"Ford Maverick Waterproof Seat Cover",d:"Waterproof seat protection · Confirm fitment before purchase",p:49.99,i:"https://m.media-amazon.com/images/P/B0FCMDWNGB.01._SCLZZZZZZZ_.jpg",u:"https://www.amazon.com/Compatible-Maverick-Accessories-Waterproof-2000-2026/dp/B0FCMDWNGB"},
-
 {n:11,t:"FORTEM Lumbar Support Cushion",d:"Black · For the truck",p:19.99,i:"https://m.media-amazon.com/images/P/B0725LGGQN.01._SCLZZZZZZZ_.jpg",u:"https://www.amazon.com/dp/B0725LGGQN"},
-
 {n:12,t:"OneTigris 64 oz Insulated Water Bottle",d:"Green / Olive · 64 oz · Bundle with carrying pouch",p:49.99,u:"https://www.tiktok.com/t/ZT95prk3V2JMV-8oL2j/"},
-
 {n:13,t:"Merino.tech Men's 250 Merino Wool Baselayer",d:"Black · Medium · 250 weight",p:58.99,i:"https://m.media-amazon.com/images/P/B09C4WJ38S.01._SCLZZZZZZZ_.jpg",u:"https://www.amazon.com/Merino-tech-Merino-Wool-Baselayer-Mens/dp/B09C4WJ38S"},
-
 {n:14,t:"Columbia Essential Hike Grid Half-Zip",d:"Medium · Any color",p:47.97,u:"https://www.basspro.com/p/columbia-essential-hike-grid-half-zip-long-sleeve-jacket-for-men"},
-
 {n:15,t:"Klein Tools Wind-Proof Hinged Balaclava",d:"Model: 60132",p:16.49,u:"https://www.homedepot.com/p/Klein-Tools-Wind-Proof-Hinged-Balaclava-60132/315272566"},
-
 {n:16,t:"GOT Sports Polar Fleece Neck Warmer",d:"Black",p:12.99,i:"https://m.media-amazon.com/images/P/B08KG22Z12.01._SCLZZZZZZZ_.jpg",u:"https://www.amazon.com/GOT-Sports-Polar-Fleece-Warmer/dp/B08KG22Z12"},
-
 {n:17,t:"CQR Lightweight Water-Resistant Breathable Pants",d:"30W × 32L",p:46.98,i:"https://m.media-amazon.com/images/P/B0F5H7QQGQ.01._SCLZZZZZZZ_.jpg",u:"https://www.amazon.com/CQR-Lightweight-Water-Resistant-Breathable-Athletic/dp/B0F5H7QQGQ"},
-
 {n:18,t:"Wrangler ATG Relaxed Cargo Pants",d:"Dusty Olive · 30W × 32L",p:29.99,u:"https://www.target.com/p/-/A-89827730"},
-
 {n:19,t:"Wrangler ATG Relaxed Cargo Pants",d:"Black · 30W × 32L",p:29.99,u:"https://www.target.com/p/-/A-89827744"},
-
 {n:20,t:"True Classic Staple Crew-Neck T-Shirts",d:"Medium · Any color · Staple or Exclusive 6-pack preferred; individual shirts are fine too",p:98.99,i:"https://m.media-amazon.com/images/P/B0BJZ8WJ86.01._SCLZZZZZZZ_.jpg",u:"https://www.amazon.com/True-Classic-Staple-6-Pack-Large/dp/B0BJZ8WJ86"},
-
 {n:21,t:"32 Degrees Active Mesh Boxer Briefs (4-Pack)",d:"Medium",p:17.99,u:"https://www.32degrees.com/products/mens-4-pack-active-mesh-boxer-brief"},
-
 {n:22,t:"32 Degrees Cool Long-Sleeve T-Shirt",d:"Medium · Any color",p:7.99,u:"https://www.32degrees.com/products/mens-cool-long-sleeve-t-shirt"},
-
 {n:23,t:"32 Degrees Cool Long-Sleeve Hooded Pullover",d:"Medium · Any color",p:9.99,u:"https://www.32degrees.com/products/mens-cool-ls-hooded-pullover"},
-
 {n:24,t:"32 Degrees Heavyweight Fleece Baselayer Mock Top",d:"Medium",p:6.99,u:"https://www.32degrees.com/products/mens-heavyweight-fleece-baselayer-mock-top"},
-
 {n:25,t:"32 Degrees Heavyweight Fleece Baselayer Leggings",d:"Medium",p:6.99,u:"https://www.32degrees.com/products/mens-heavyweight-fleece-baselayer-legging?variant=44516057022553"}
-
 ];
 
 let claimed=new Set();
-
+const TOKEN_PREFIX="christmas-wishlist-claim-";
+function getClaimToken(id){return localStorage.getItem(TOKEN_PREFIX+id)}
+function saveClaimToken(id,token){localStorage.setItem(TOKEN_PREFIX+id,token)}
+function removeClaimToken(id){localStorage.removeItem(TOKEN_PREFIX+id)}
 const root=document.getElementById("items");
-
 const message=document.getElementById("message");
-
 const money=value=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(value);
 
 function makeCard(g){
-
   const card=document.createElement("article");
-
   card.className="card";
-
   const photo=document.createElement("div");
-
   photo.className="photo";
-
   if(g.i){
-
     const img=document.createElement("img");
-
     img.src=g.i;
-
     img.alt=g.t;
-
     img.loading="lazy";
-
     img.onerror=()=>{photo.innerHTML='<span class="placeholder" aria-hidden="true">🎁</span>'};
-
     photo.appendChild(img);
-
   }else{
-
     photo.innerHTML='<span class="placeholder" aria-hidden="true">🎁</span>';
-
   }
 
   const info=document.createElement("div");
-
   info.className="info";
-
   const title=document.createElement("h2");
-
   title.textContent=g.t;
-
   const details=document.createElement("div");
-
   details.className="details";
-
   details.textContent=g.d;
-
   const price=document.createElement("div");
-
   price.className="price"+(g.p===null?" unknown":"");
-
   price.textContent=g.p===null?"Price: Check retailer": "Estimated price: "+money(g.p);
 
   const actions=document.createElement("div");
-
   actions.className="actions";
-
   const link=document.createElement("a");
-
   link.className="product";
-
   link.href=g.u;
-
   link.target="_blank";
-
   link.rel="noopener noreferrer";
-
   link.textContent="View product ↗";
-
   const status=document.createElement("span");
-
   status.className="status";
-
   status.id="status-"+g.n;
-
   const btn=document.createElement("button");
-
   btn.className="claim";
-
   btn.id="claim-"+g.n;
-
   btn.type="button";
-
   btn.addEventListener("click",()=>claimGift(g.n));
-
   actions.append(link,status,btn);
-
   info.append(title,details,price,actions);
-
   card.append(photo,info);
-
   return card;
-
 }
 
 function updateStatuses(){
-
   gifts.forEach(g=>{
-
     const status=document.getElementById("status-"+g.n);
-
     const btn=document.getElementById("claim-"+g.n);
-
     if(!status||!btn)return;
-
     const taken=claimed.has(g.n);
-
     status.textContent=taken?"Reserved":"Available";
-
     status.className="status"+(taken?" taken":"");
-
-    btn.textContent=taken?"Already reserved":"Reserve this gift";
-
-    btn.disabled=taken;
-
+    const owned=taken && !!getClaimToken(g.n);
+    btn.textContent=taken?(owned?"Unreserve":"Reserved"):"Reserve this gift";
+    btn.disabled=taken&&!owned;
+    btn.classList.toggle("unreserve",owned);
   });
-
   document.getElementById("count").textContent=(gifts.length-claimed.size)+" available · "+claimed.size+" reserved";
-
 }
 
 function updateTotal(){
-
   const priced=gifts.filter(g=>typeof g.p==="number");
-
   const total=priced.reduce((sum,g)=>sum+g.p,0);
-
   document.getElementById("total").textContent=
-
     "Known-price subtotal: "+money(total)+" · All 25 items have estimated prices";
-
 }
 
 function render(){
-
   const q=document.getElementById("search").value.trim().toLowerCase();
-
   root.innerHTML="";
-
   const filtered=gifts.filter(g=>(g.t+" "+g.d).toLowerCase().includes(q));
-
   filtered.forEach(g=>root.appendChild(makeCard(g)));
-
   document.getElementById("empty").style.display=filtered.length?"none":"block";
-
   updateStatuses();
-
 }
 
 async function refreshClaims(){
-
   const {data,error}=await db.from("gift_claims").select("gift_id");
-
   if(error){
-
     message.textContent="Reservation status couldn't load. Please refresh the page.";
-
     console.error(error);
-
     return;
-
   }
-
   claimed=new Set((data||[]).map(x=>Number(x.gift_id)));
-
   updateStatuses();
-
 }
 
 async function claimGift(id){
-
   const btn=document.getElementById("claim-"+id);
-
   if(!btn||btn.disabled)return;
-
-  btn.disabled=true;
-
-  btn.textContent="Reserving…";
-
-  message.textContent="";
-
-  const {data,error}=await db.rpc("claim_gift",{p_gift_id:id});
-
-  if(error){
-
-    message.textContent="Sorry, the reservation didn't go through. Please try again.";
-
-    console.error(error);
-
-    btn.disabled=false;
-
-    btn.textContent="Reserve this gift";
-
+  if(claimed.has(id)){
+    await unclaimGift(id);
     return;
-
   }
-
+  btn.disabled=true;
+  btn.textContent="Reserving…";
+  message.textContent="";
+  const token=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);
+  const {data,error}=await db.rpc("claim_gift",{p_gift_id:id,p_claim_token:token});
+  if(error){
+    message.textContent="Sorry, the reservation didn't go through. Please try again.";
+    console.error(error);
+    btn.disabled=false;
+    btn.textContent="Reserve this gift";
+    return;
+  }
   if(data===true){
-
+    saveClaimToken(id,token);
     claimed.add(id);
-
-    message.textContent="Thank you! This gift is now reserved.";
-
+    message.textContent="Thank you! This gift is now reserved. You can undo it here if needed.";
     updateStatuses();
-
   }else{
-
     await refreshClaims();
-
     message.textContent="Someone else just reserved this gift. Thanks for checking!";
-
   }
+}
 
+async function unclaimGift(id){
+  const btn=document.getElementById("claim-"+id);
+  const token=getClaimToken(id);
+  if(!btn||!token)return;
+  if(!confirm("Are you sure you want to remove your reservation for this gift?"))return;
+  btn.disabled=true;
+  btn.textContent="Unreserving…";
+  message.textContent="";
+  const {data,error}=await db.rpc("unclaim_gift",{p_gift_id:id,p_claim_token:token});
+  if(error){
+    message.textContent="Sorry, the reservation couldn't be removed. Please try again.";
+    console.error(error);
+    btn.disabled=false;
+    btn.textContent="Unreserve";
+    return;
+  }
+  if(data===true){
+    removeClaimToken(id);
+    claimed.delete(id);
+    message.textContent="Your reservation has been removed. This gift is available again.";
+    updateStatuses();
+  }else{
+    removeClaimToken(id);
+    await refreshClaims();
+    message.textContent="That reservation could not be found. The list has been refreshed.";
+  }
 }
 
 document.getElementById("search").addEventListener("input",render);
-
 render();
-
 updateTotal();
-
 refreshClaims();
-
 setInterval(refreshClaims,15000);
-
 </script>
-
 </body>
-
 </html>
